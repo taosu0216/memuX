@@ -13,7 +13,9 @@ const (
 // MemorizeRequest 记忆请求
 type MemorizeRequest struct {
 	UserID      string                 `json:"user_id"`
-	AgentID     string                 `json:"agent_id,omitempty"`
+	UserName    string                 `json:"user_name"`
+	AgentID     string                 `json:"agent_id"`
+	AgentName   string                 `json:"agent_name"`
 	SessionID   string                 `json:"session_id,omitempty"`
 	Messages    []Message              `json:"messages"`
 	Metadata    map[string]interface{} `json:"metadata,omitempty"`

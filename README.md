@@ -29,9 +29,27 @@ client := memux.NewClientWithConfig(memux.Config{
 ### 创建记忆
 
 ```go
+// 方式1: 使用默认值（最简单）
+resp, err := client.Memorize(&memux.MemorizeRequest{
+    Messages: []memux.Message{
+        {
+            Role:    "user",
+            Content: "我喜欢吃披萨",
+        },
+        {
+            Role:    "assistant",
+            Content: "好的，我记住了你喜欢吃披萨。",
+        },
+    },
+    // UserID, UserName, AgentID, AgentName 会自动使用默认值
+})
+
+// 方式2: 自定义所有字段
 resp, err := client.Memorize(&memux.MemorizeRequest{
     UserID:    "user-123",
+    UserName:  "张三",
     AgentID:   "agent-456",
+    AgentName: "智能助手",
     SessionID: "session-789",
     Messages: []memux.Message{
         {
@@ -152,14 +170,27 @@ fmt.Printf("已删除 %d 条记忆\n", resp.DeletedCount)
 - `RetrieveDefaultCategories(*RetrieveDefaultCategoriesRequest) (*RetrieveDefaultCategoriesResponse, error)` - 检索默认类别
 - `RetrieveRelatedMemory(*RetrieveRelatedMemoryRequest) (*RetrieveRelatedMemoryResponse, error)` - 检索相关记忆
 
+## 默认值
+
+SDK 提供了以下默认值，如果不传入相应字段，会自动使用：
+
+- `UserID`: `"user001"` - 默认用户 ID
+- `UserName`: `"Default User"` - 默认用户名称
+- `AgentID`: `"agent001"` - 默认代理 ID
+- `AgentName`: `"Default Agent"` - 默认代理名称
+
+这使得单用户场景下的使用更加简便。
+
 ## 数据结构
 
 ### MemorizeRequest
 
 ```go
 type MemorizeRequest struct {
-    UserID      string                 // 必需：用户 ID
-    AgentID     string                 // 可选：代理 ID
+    UserID      string                 // 用户 ID（为空时使用默认值 "user001"）
+    UserName    string                 // 用户名称（为空时使用默认值 "Default User"）
+    AgentID     string                 // 代理 ID（为空时使用默认值 "agent001"）
+    AgentName   string                 // 代理名称（为空时使用默认值 "Default Agent"）
     SessionID   string                 // 可选：会话 ID
     Messages    []Message              // 必需：消息列表
     Metadata    map[string]interface{} // 可选：元数据

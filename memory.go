@@ -5,14 +5,31 @@ import "fmt"
 const (
 	// DefaultUserID 默认用户 ID
 	DefaultUserID = "user001"
+	// DefaultUserName 默认用户名称
+	DefaultUserName = "Default User"
+	// DefaultAgentID 默认代理 ID
+	DefaultAgentID = "agent001"
+	// DefaultAgentName 默认代理名称
+	DefaultAgentName = "Default Agent"
 )
 
 // Memorize 创建一个记忆任务
 // 这是一个异步操作，返回一个 task_id 用于跟踪状态
 func (c *Client) Memorize(req *MemorizeRequest) (*MemorizeResponse, error) {
+	// 设置默认值
 	if req.UserID == "" {
 		req.UserID = DefaultUserID
 	}
+	if req.UserName == "" {
+		req.UserName = DefaultUserName
+	}
+	if req.AgentID == "" {
+		req.AgentID = DefaultAgentID
+	}
+	if req.AgentName == "" {
+		req.AgentName = DefaultAgentName
+	}
+
 	if len(req.Messages) == 0 {
 		return nil, fmt.Errorf("messages 不能为空")
 	}
