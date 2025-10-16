@@ -12,14 +12,16 @@ const (
 
 // MemorizeRequest 记忆请求
 type MemorizeRequest struct {
-	UserID      string                 `json:"user_id"`
-	UserName    string                 `json:"user_name"`
-	AgentID     string                 `json:"agent_id"`
-	AgentName   string                 `json:"agent_name"`
-	SessionID   string                 `json:"session_id,omitempty"`
-	Messages    []Message              `json:"messages"`
-	Metadata    map[string]interface{} `json:"metadata,omitempty"`
-	AutoSummary *bool                  `json:"auto_summary,omitempty"`
+	UserID           string                 `json:"user_id"`
+	UserName         string                 `json:"user_name"`
+	AgentID          string                 `json:"agent_id"`
+	AgentName        string                 `json:"agent_name"`
+	SessionID        string                 `json:"session_id,omitempty"`
+	ConversationText string                 `json:"conversation_text,omitempty"`
+	Conversation     []Message              `json:"conversation,omitempty"`
+	Messages         []Message              `json:"-"` // 仅用于便捷输入，不发送到 API
+	Metadata         map[string]interface{} `json:"metadata,omitempty"`
+	AutoSummary      *bool                  `json:"auto_summary,omitempty"`
 }
 
 // Message 消息结构

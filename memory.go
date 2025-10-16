@@ -30,8 +30,16 @@ func (c *Client) Memorize(req *MemorizeRequest) (*MemorizeResponse, error) {
 		req.AgentName = DefaultAgentName
 	}
 
-	if len(req.Messages) == 0 {
-		return nil, fmt.Errorf("messages 不能为空")
+	// 如果提供了 Messages，自动转换为 Conversation
+	if len(req.Messages) > 0 {
+		if req.Conversation == nil && req.ConversationText == "" {
+			req.Conversation = req.Messages
+		}
+	}
+
+	// 验证必须有 conversation_text 或 conversation
+	if req.ConversationText == "" && len(req.Conversation) == 0 {
+		return nil, fmt.Errorf("必须提供 conversation_text 或 conversation（或 messages）")
 	}
 
 	var resp MemorizeResponse

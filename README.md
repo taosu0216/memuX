@@ -187,16 +187,23 @@ SDK 提供了以下默认值，如果不传入相应字段，会自动使用：
 
 ```go
 type MemorizeRequest struct {
-    UserID      string                 // 用户 ID（为空时使用默认值 "user001"）
-    UserName    string                 // 用户名称（为空时使用默认值 "Default User"）
-    AgentID     string                 // 代理 ID（为空时使用默认值 "agent001"）
-    AgentName   string                 // 代理名称（为空时使用默认值 "Default Agent"）
-    SessionID   string                 // 可选：会话 ID
-    Messages    []Message              // 必需：消息列表
-    Metadata    map[string]interface{} // 可选：元数据
-    AutoSummary *bool                  // 可选：是否自动总结
+    UserID           string                 // 用户 ID（为空时使用默认值 "user001"）
+    UserName         string                 // 用户名称（为空时使用默认值 "Default User"）
+    AgentID          string                 // 代理 ID（为空时使用默认值 "agent001"）
+    AgentName        string                 // 代理名称（为空时使用默认值 "Default Agent"）
+    SessionID        string                 // 可选：会话 ID
+    ConversationText string                 // 可选：对话文本（纯文本格式）
+    Conversation     []Message              // 可选：对话消息数组
+    Messages         []Message              // 便捷字段：会自动转换为 Conversation
+    Metadata         map[string]interface{} // 可选：元数据
+    AutoSummary      *bool                  // 可选：是否自动总结
 }
 ```
+
+**注意**：`Messages`、`Conversation` 和 `ConversationText` 三选一提供即可：
+- `Messages` - 最方便，SDK 会自动转换为 `Conversation` 发送给 API
+- `Conversation` - 直接发送消息数组给 API
+- `ConversationText` - 提供纯文本格式的对话
 
 ### Message
 
